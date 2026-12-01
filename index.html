@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nerd VPN — VPN App Template (Live Preview)</title>
+<style>
+@font-face{font-family:'Pop';src:url(assets/fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:'Pop';src:url(assets/fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:'Pop';src:url(assets/fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:'Pop';src:url(assets/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:'Pop';src:url(assets/fonts/Poppins-Black.ttf);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#06070f;--card:#111426;--line:rgba(255,255,255,.09);--tx:#eef1fb;--mut:#9aa3c7;--brand:#6f86ff;--brand2:#a24bff}
+html{scroll-behavior:smooth}
+body{font-family:'Pop',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(8,9,18,.72);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:38px;height:38px;border-radius:11px;box-shadow:0 6px 16px rgba(90,80,200,.5)}
+.brand b{font-weight:800;font-size:18px}
+.nav nav{display:flex;align-items:center;gap:26px}
+.nav nav a{color:var(--mut);font-weight:500;font-size:15px}
+.nav nav a:hover{color:#fff}
+.btn{display:inline-block;font-weight:600;font-size:15px;padding:11px 20px;border-radius:99px;
+ background:linear-gradient(95deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 10px 24px rgba(110,90,230,.4)}
+.btn:hover{filter:brightness(1.08)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 120% at 80% 30%,#2a2470 0%,#15132f 36%,#0a0a16 70%,#06060f 100%)}
+.hero::after{content:"";position:absolute;width:900px;height:900px;right:-200px;top:-160px;background:radial-gradient(circle,rgba(124,108,255,.4),transparent 60%);filter:blur(20px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1.4px,transparent 1.6px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000,transparent 75%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;letter-spacing:.4px;color:#c8d0ff;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:7px 14px;border-radius:99px;margin-bottom:22px}
+h1{font-weight:900;font-size:54px;line-height:1.05;letter-spacing:-1.4px;margin-bottom:18px}
+h1 .g{background:linear-gradient(95deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.6;color:var(--mut);max-width:480px;margin-bottom:24px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.pill{font-weight:600;font-size:13.5px;padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.ghost{padding:11px 20px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:15px;color:#fff}
+.ghost:hover{background:rgba(255,255,255,.06)}
+/* phone fan */
+.fan{position:relative;height:560px}
+.phone{position:relative;padding:9px;border-radius:42px;background:linear-gradient(150deg,#2a2b36,#0d0d12);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1.3px rgba(255,255,255,.07)}
+.phone .screen{border-radius:34px;overflow:hidden;display:block}
+.phone img{display:block;width:100%;height:auto}
+.fan .phone{position:absolute}
+.fan .p1{width:235px;left:50%;top:6px;transform:translateX(-50%);z-index:3;box-shadow:0 50px 90px rgba(0,0,0,.62),0 0 60px 4px rgba(120,110,255,.32),inset 0 0 0 1.3px rgba(255,255,255,.08)}
+.fan .p2{width:205px;left:6%;top:60px;transform:rotate(-9deg);z-index:2}
+.fan .p3{width:205px;right:4%;top:54px;transform:rotate(9deg);z-index:2}
+/* sections */
+section{padding:74px 0}
+.shead{text-align:center;margin-bottom:46px}
+.shead h2{font-weight:800;font-size:38px;letter-spacing:-.6px}
+.shead p{color:var(--mut);font-size:17px;margin-top:10px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.fcard{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:28px}
+.fic{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3b5bff,#8a4dff);margin-bottom:16px;box-shadow:0 10px 22px rgba(90,70,230,.4)}
+.fic svg{width:27px;height:27px;color:#fff}
+.fcard h3{font-weight:700;font-size:20px;margin-bottom:8px}
+.fcard p{color:var(--mut);font-size:15px;line-height:1.5}
+/* screens */
+.toggle{display:flex;justify-content:center;gap:8px;margin-bottom:40px}
+.toggle button{font-family:inherit;font-weight:600;font-size:15px;color:var(--mut);background:transparent;border:1px solid var(--line);padding:11px 26px;border-radius:99px;cursor:pointer;transition:.15s}
+.toggle button.active{color:#fff;background:linear-gradient(95deg,var(--brand),var(--brand2));border-color:transparent;box-shadow:0 10px 22px rgba(110,90,230,.35)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 24px}
+.gallery.hidden{display:none}
+.card{display:flex;flex-direction:column;align-items:center;gap:14px}
+.card .phone{padding:7px;border-radius:32px}
+.card .phone .screen{border-radius:26px}
+.card.lt .phone{background:linear-gradient(150deg,#fbfcff,#dde2f1);box-shadow:0 26px 50px rgba(54,64,120,.22),0 0 0 1px rgba(40,50,90,.10),inset 0 1.2px 0 rgba(255,255,255,.95)}
+.card.lt .phone .screen{box-shadow:inset 0 0 0 1px rgba(22,30,70,.07)}
+.card figcaption{font-weight:600;font-size:15px;color:var(--mut)}
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--mut);font-size:14px}
+.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-bottom:18px;font-weight:600;color:#cdd4f5;font-size:14px}
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:1fr}.fan{height:480px;margin-top:20px}
+ h1{font-size:42px}.feat-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}
+ .nav nav a{display:none}
+}
+@media(max-width:560px){.gallery{grid-template-columns:1fr}h1{font-size:34px}}
+</style></head>
+<body>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="#"><img src="assets/logo.png" alt="Nerd VPN"><b>Nerd VPN</b></a>
+ <nav><a href="#features">Features</a><a href="#screens">Screens</a><a class="btn" href="https://codecanyon.net/item/nerd-vpn-flutter-vpn-android-full-application-with-iap-integrated-with-backend-and-admin-panel/28722345" target="_top" rel="noopener">Buy Now</a></nav>
+</div></header>
+
+<section class="hero"><div class="dots"></div><div class="wrap">
+ <div>
+  <span class="eyebrow">★ VPN App Template</span>
+  <h1>Launch your own <span class="g">VPN app.</span></h1>
+  <p class="lead">A polished, production-ready VPN app with a clean light &amp; dark UI, WireGuard &amp; OpenVPN protocols, multi-server switching, premium subscriptions and real-time speed monitoring.</p>
+  <div class="pills"><span class="pill">WireGuard &amp; OpenVPN</span><span class="pill">Multi-Server</span><span class="pill">Light &amp; Dark</span><span class="pill">Multi-Language</span><span class="pill">Subscriptions</span></div>
+  <div class="cta"><a class="btn" href="#screens">View Screens</a><a class="ghost" href="#features">See Features</a></div>
+ </div>
+ <div class="fan">
+  <div class="phone p2"><div class="screen"><img src="assets/server_dark.png"></div></div>
+  <div class="phone p3"><div class="screen"><img src="assets/conn_dark.png"></div></div>
+  <div class="phone p1"><div class="screen"><img src="assets/home_dark.png"></div></div>
+ </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+ <div class="shead"><h2>Everything you need to ship</h2><p>A complete, production-ready app — not just a UI mockup.</p></div>
+ <div class="feat-grid">
+  <div class="fcard"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div><h3>WireGuard &amp; OpenVPN</h3><p>Two industry-standard protocols built in and ready to connect.</p></div>
+  <div class="fcard"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></div><h3>Multi-Server Switching</h3><p>Searchable server list with live ping and online status.</p></div>
+  <div class="fcard"><div class="fic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></div><h3>Light &amp; Dark Themes</h3><p>System, Light or Dark — the choice is the user's.</p></div>
+  <div class="fcard"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7M8 3.2v1.8c0 4-2.2 7-5.2 8.2M5 9.2c0 2.7 3 4.8 6.6 5.6"/><path d="M12.6 19.5l3.7-8.4 3.7 8.4M14.1 16.4h4.4"/></svg></div><h3>Multi-Language</h3><p>7 languages: English, العربية, Deutsch, Español, Français, Indonesia, Português.</p></div>
+  <div class="fcard"><div class="fic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1.1 6.1L12 17.7 6.4 20.4l1.1-6.1L3.1 9.7l6.1-.9z"/></svg></div><h3>Premium Subscriptions</h3><p>Built-in paywall, plans and restore-purchases flow.</p></div>
+  <div class="fcard"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-6.5 4.3 13 2.2-6.5h4"/></svg></div><h3>Live Stats &amp; Details</h3><p>Real-time download/upload speed, IP, ISP, city and more.</p></div>
+ </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+ <div class="shead"><h2>Every screen, both themes</h2><p>Fully responsive, pixel-perfect screens in dark and light.</p></div>
+ <div class="toggle"><button id="bdk" class="active" onclick="setTheme('dk')">Dark</button><button id="blt" onclick="setTheme('lt')">Light</button></div>
+ <div id="gdk" class="gallery"><figure class="card dk"><div class="phone"><div class="screen"><img loading="lazy" src="assets/home_dark.png" alt="Home"></div></div><figcaption>Home</figcaption></figure><figure class="card dk"><div class="phone"><div class="screen"><img loading="lazy" src="assets/server_dark.png" alt="Server List"></div></div><figcaption>Server List</figcaption></figure><figure class="card dk"><div class="phone"><div class="screen"><img loading="lazy" src="assets/conn_dark.png" alt="Connection Details"></div></div><figcaption>Connection Details</figcaption></figure><figure class="card dk"><div class="phone"><div class="screen"><img loading="lazy" src="assets/premium_dark.png" alt="Premium"></div></div><figcaption>Premium</figcaption></figure><figure class="card dk"><div class="phone"><div class="screen"><img loading="lazy" src="assets/about_dark.png" alt="About"></div></div><figcaption>About</figcaption></figure><figure class="card dk"><div class="phone"><div class="screen"><img loading="lazy" src="assets/splash_dark.png" alt="Splash"></div></div><figcaption>Splash</figcaption></figure></div>
+ <div id="glt" class="gallery hidden"><figure class="card lt"><div class="phone"><div class="screen"><img loading="lazy" src="assets/home_light.png" alt="Home"></div></div><figcaption>Home</figcaption></figure><figure class="card lt"><div class="phone"><div class="screen"><img loading="lazy" src="assets/server_light.png" alt="Server List"></div></div><figcaption>Server List</figcaption></figure><figure class="card lt"><div class="phone"><div class="screen"><img loading="lazy" src="assets/conn_light.png" alt="Connection Details"></div></div><figcaption>Connection Details</figcaption></figure><figure class="card lt"><div class="phone"><div class="screen"><img loading="lazy" src="assets/premium_light.png" alt="Premium"></div></div><figcaption>Premium</figcaption></figure><figure class="card lt"><div class="phone"><div class="screen"><img loading="lazy" src="assets/about_light.png" alt="About"></div></div><figcaption>About</figcaption></figure><figure class="card lt"><div class="phone"><div class="screen"><img loading="lazy" src="assets/language_light.png" alt="Language"></div></div><figcaption>Language</figcaption></figure><figure class="card lt"><div class="phone"><div class="screen"><img loading="lazy" src="assets/theme_light.png" alt="Theme Mode"></div></div><figcaption>Theme Mode</figcaption></figure><figure class="card lt"><div class="phone"><div class="screen"><img loading="lazy" src="assets/settings_light.png" alt="Settings"></div></div><figcaption>Settings</figcaption></figure></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="strip"><span>WireGuard &amp; OpenVPN</span><span>•</span><span>Light &amp; Dark</span><span>•</span><span>7 Languages</span><span>•</span><span>Premium Subscriptions</span></div>
+ <div>© 2026 Nerd VPN. Live preview. All rights reserved.</div>
+</div></footer>
+
+<script>
+function setTheme(t){
+ document.getElementById('gdk').classList.toggle('hidden',t!=='dk');
+ document.getElementById('glt').classList.toggle('hidden',t!=='lt');
+ document.getElementById('bdk').classList.toggle('active',t==='dk');
+ document.getElementById('blt').classList.toggle('active',t==='lt');
+}
+</script>
+</body></html>
